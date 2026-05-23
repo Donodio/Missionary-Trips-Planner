@@ -1,0 +1,686 @@
+/**
+ * Missionary Trips Planner — Frontend Styles
+ * Sacred Canvas Design System
+ */
+
+/* Material Symbols baseline */
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Dashboard wrapper — break out of theme container and take full width */
+.mtp-dashboard-wrap {
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    box-sizing: border-box;
+    width: 100vw;
+    max-width: 100%;
+    position: relative;
+    left: 50%;
+    margin-left: -50vw;
+    overflow-x: hidden;
+}
+/* Ensure main content area is properly constrained inside the sidebar offset */
+.mtp-main-content {
+    max-width: 100%;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+/* On desktop, constrain the main content width for readability */
+@media (min-width: 768px) {
+    .mtp-main-content {
+        max-width: calc(100vw - 256px); /* 256px = sidebar width (w-64) */
+    }
+}
+.mtp-auth-wrap,
+.mtp-join-wrap,
+.mtp-join-prompt,
+.mtp-trips-grid-wrap,
+.mtp-trip-detail-wrap {
+    font-family: 'Inter', system-ui, sans-serif;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+.mtp-dashboard-wrap *,
+.mtp-auth-wrap *,
+.mtp-join-wrap *,
+.mtp-join-prompt *,
+.mtp-trips-grid-wrap *,
+.mtp-trip-detail-wrap * {
+    box-sizing: border-box;
+}
+
+/* Font overrides */
+.font-headline {
+    font-family: 'Manrope', system-ui, sans-serif;
+}
+.font-body,
+.font-label {
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Message boxes */
+.mtp-msg-success {
+    background: #dcfce7;
+    color: #166534;
+}
+.mtp-msg-error {
+    background: #fef2f2;
+    color: #991b1b;
+}
+
+/* Loading state for buttons */
+.mtp-loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+.mtp-loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 18px;
+    height: 18px;
+    margin: -9px 0 0 -9px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: mtp-spin 0.6s linear infinite;
+}
+@keyframes mtp-spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Smooth transitions for group option reveal */
+#mtp-group-select,
+#mtp-group-name {
+    transition: all 0.2s ease;
+}
+
+/* Ensure mobile nav doesn't overlap content */
+@media (max-width: 767px) {
+    .mtp-main-content {
+        padding-bottom: 100px !important;
+        margin-left: 0 !important;
+    }
+}
+
+/* Tab button transitions */
+.mtp-tab-btn {
+    transition: all 0.2s ease;
+    -webkit-tap-highlight-color: transparent;
+}
+.mtp-tab-btn:active {
+    transform: scale(0.98);
+}
+
+/* Tab content transitions */
+.mtp-tab-content {
+    animation: mtp-tab-fade 0.2s ease-out;
+}
+@keyframes mtp-tab-fade {
+    from { opacity: 0; transform: translateY(4px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Leave group/trip button active states */
+.mtp-leave-trip-btn,
+.mtp-leave-group-btn {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Trip card link styling */
+.mtp-dashboard-wrap a:not([class]) {
+    text-decoration: none;
+}
+.mtp-dashboard-wrap .group:hover {
+    transform: translateY(-2px);
+}
+
+/* Smooth card interactions */
+.mtp-dashboard-wrap .shadow-sm {
+    transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Table hover actions transition */
+.mtp-dashboard-wrap table .group .flex {
+    transition: opacity 0.2s ease;
+}
+
+/* Notice styling for already-logged-in state */
+.mtp-notice {
+    background: #f3f4f5;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    text-align: center;
+}
+.mtp-notice a {
+    color: #001c40;
+    font-weight: 700;
+    text-decoration: underline;
+}
+
+.mtp-error {
+    background: #fef2f2;
+    color: #991b1b;
+    padding: 16px 24px;
+    border-radius: 12px;
+    font-size: 14px;
+    text-align: center;
+}
+
+/* Line clamp utility */
+.line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Modal animations */
+#mtp-quick-join-modal .bg-surface-container-lowest,
+#mtp-leave-modal .bg-surface-container-lowest {
+    animation: mtp-modal-in 0.2s ease-out;
+}
+@keyframes mtp-modal-in {
+    from { opacity: 0; transform: scale(0.95) translateY(10px); }
+    to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* Modal responsive: full-screen on mobile */
+@media (max-width: 639px) {
+    #mtp-quick-join-modal .bg-surface-container-lowest {
+        border-radius: 1rem 1rem 0 0 !important;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* Role toggle cards */
+.mtp-role-option {
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Responsive iframe for waiver form */
+@media (max-width: 639px) {
+    #mtp-waiver-card iframe,
+    #mtp-quick-join-modal iframe {
+        min-height: 300px !important;
+        height: 350px !important;
+    }
+}
+
+/* Better touch targets on mobile */
+@media (max-width: 767px) {
+    .mtp-quick-join-btn,
+    .mtp-join-trip-btn,
+    .mtp-leave-trip-btn,
+    .mtp-leave-group-btn {
+        min-height: 44px;
+    }
+    .mtp-dashboard-wrap select,
+    .mtp-auth-wrap select,
+    .mtp-dashboard-wrap input[type="text"],
+    .mtp-dashboard-wrap input[type="email"],
+    .mtp-dashboard-wrap input[type="tel"],
+    .mtp-auth-wrap input[type="text"],
+    .mtp-auth-wrap input[type="email"],
+    .mtp-auth-wrap input[type="password"] {
+        font-size: 16px !important; /* prevents iOS zoom on focus */
+    }
+    /* Stack trip meta vertically on very small screens */
+    .mtp-dashboard-wrap .flex-wrap.gap-x-4 {
+        gap: 4px 12px;
+    }
+}
+
+/* Small phone adjustments */
+@media (max-width: 374px) {
+    .mtp-tab-btn span:not(.material-symbols-outlined):not(.rounded-full) {
+        font-size: 12px;
+    }
+    .mtp-tab-btn .material-symbols-outlined {
+        font-size: 16px;
+    }
+}
+
+/* Header button shortcode */
+.mtp-header-btn-wrap {
+    -webkit-tap-highlight-color: transparent;
+}
+.mtp-header-profile-toggle:hover {
+    background: #f3f4f5 !important;
+}
+.mtp-header-profile-toggle[aria-expanded="true"] {
+    background: #f3f4f5 !important;
+    box-shadow: 0 0 0 2px rgba(0,28,64,0.08);
+}
+@media (max-width: 480px) {
+    .mtp-header-name {
+        display: none !important;
+    }
+    .mtp-header-profile-toggle {
+        padding: 4px !important;
+        border-radius: 50% !important;
+    }
+    .mtp-header-profile-toggle svg {
+        display: none !important;
+    }
+    .mtp-header-dropdown {
+        position: fixed !important;
+        left: 8px !important;
+        right: 8px !important;
+        top: auto !important;
+        bottom: 8px !important;
+        min-width: auto !important;
+        border-radius: 20px !important;
+        box-shadow: 0 -10px 60px -10px rgba(0,0,0,0.2), 0 0 0 1px rgba(0,0,0,0.04) !important;
+    }
+}
+
+/* ══════════════════════════════════════════════════════
+   COMPREHENSIVE MOBILE & TABLET RESPONSIVENESS
+   iPhone SE (375), iPhone 14 (390), Samsung (412),
+   Pixel (393), iPad Mini (768), iPad (810), iPad Pro (1024)
+   ══════════════════════════════════════════════════════ */
+
+/* ── Global: prevent horizontal overflow on ALL plugin wrappers ── */
+.mtp-dashboard-wrap,
+.mtp-auth-wrap,
+.mtp-join-wrap,
+.mtp-join-prompt,
+.mtp-trips-grid-wrap,
+.mtp-trip-detail-wrap {
+    overflow-x: hidden;
+    -webkit-text-size-adjust: 100%;
+}
+
+/* ── Dashboard: mobile (< 768px) ── */
+@media (max-width: 767px) {
+    /* Main content: no sidebar offset, tighter padding */
+    .mtp-main-content {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+        padding-top: 16px !important;
+    }
+
+    /* Header: stack vertically, smaller text */
+    .mtp-main-content > header {
+        margin-bottom: 24px !important;
+    }
+    .mtp-main-content > header h2 {
+        font-size: 1.5rem !important;
+    }
+
+    /* Bento grid: full width on mobile */
+    .mtp-main-content .grid.grid-cols-12 {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 16px !important;
+    }
+    .mtp-main-content .grid.grid-cols-12 > [class*="col-span"] {
+        width: 100% !important;
+        max-width: 100% !important;
+    }
+
+    /* Financial breakdown: 2 cols on mobile instead of 3 or 4 */
+    .mtp-main-content .grid.grid-cols-3,
+    .mtp-main-content .grid.grid-cols-4 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+
+    /* Cards: less padding */
+    .mtp-main-content .rounded-3xl {
+        padding: 16px !important;
+        border-radius: 16px !important;
+    }
+    .mtp-main-content .rounded-3xl .rounded-3xl,
+    .mtp-main-content .rounded-3xl .rounded-2xl {
+        padding: 12px !important;
+    }
+
+    /* Countdown orb: smaller */
+    .mtp-main-content .rounded-3xl .w-28 {
+        width: 80px !important;
+        height: 80px !important;
+    }
+    .mtp-main-content .rounded-3xl .w-28 .text-3xl {
+        font-size: 1.5rem !important;
+    }
+
+    /* Trip info banner: stack vertically */
+    .mtp-main-content > .bg-surface-container-lowest.flex {
+        flex-direction: column !important;
+    }
+
+    /* Tables: horizontal scroll */
+    .mtp-main-content .overflow-x-auto {
+        -webkit-overflow-scrolling: touch;
+    }
+    .mtp-main-content table {
+        min-width: 500px;
+    }
+    .mtp-main-content table td,
+    .mtp-main-content table th {
+        padding-left: 12px !important;
+        padding-right: 12px !important;
+        font-size: 12px !important;
+    }
+
+    /* Member row: tighter */
+    .mtp-main-content table .flex.items-center.gap-3 {
+        gap: 8px !important;
+    }
+    .mtp-main-content table .w-9 {
+        width: 28px !important;
+        height: 28px !important;
+    }
+
+    /* Action buttons: always visible on mobile (no hover) */
+    .mtp-main-content table .group .opacity-0 {
+        opacity: 1 !important;
+    }
+
+    /* Trip cards in grid: single column */
+    .mtp-main-content .grid.grid-cols-1.sm\:grid-cols-2.xl\:grid-cols-3 {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Waiver section: tighter */
+    #mtp-waiver-card {
+        border-radius: 16px !important;
+    }
+    #mtp-waiver-card .p-6,
+    #mtp-waiver-card .p-8 {
+        padding: 16px !important;
+    }
+    #mtp-waiver-card iframe {
+        min-height: 300px !important;
+        height: 350px !important;
+    }
+    /* Waiver confirm: stack on mobile */
+    #mtp-waiver-form {
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 12px !important;
+    }
+
+    /* Footer: stack */
+    .mtp-main-content > footer {
+        flex-direction: column !important;
+        text-align: center;
+    }
+
+    /* Leave modal: bottom sheet on mobile */
+    #mtp-leave-modal .bg-surface-container-lowest {
+        border-radius: 1rem 1rem 0 0 !important;
+        max-height: 90vh;
+        overflow-y: auto;
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+
+    /* My Trips card: stack image above content */
+    .mtp-main-content .bg-surface-container-lowest .flex.flex-col.sm\:flex-row {
+        flex-direction: column !important;
+    }
+    .mtp-main-content .bg-surface-container-lowest .w-full.sm\:w-40 {
+        width: 100% !important;
+        height: 160px !important;
+    }
+}
+
+/* ── Tablet (768px – 1023px) ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* Dashboard: tighter padding next to sidebar */
+    .mtp-main-content {
+        padding-left: 24px !important;
+        padding-right: 24px !important;
+    }
+
+    /* Bento grid: fewer cols on tablet */
+    .mtp-main-content .grid.grid-cols-12 > .col-span-12.lg\:col-span-8 {
+        grid-column: span 12 !important;
+    }
+    .mtp-main-content .grid.grid-cols-12 > .col-span-12.lg\:col-span-4 {
+        grid-column: span 12 !important;
+    }
+    .mtp-main-content .grid.grid-cols-12 > .col-span-12.lg\:col-span-6 {
+        grid-column: span 12 !important;
+    }
+
+    /* Trip browse cards: 2 columns on tablet */
+    .mtp-main-content .grid.grid-cols-1.sm\:grid-cols-2.xl\:grid-cols-3 {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ── Single Trip Detail: mobile ── */
+@media (max-width: 767px) {
+    .mtp-trip-detail-wrap .h-72 {
+        height: 220px !important;
+    }
+    .mtp-trip-detail-wrap section .max-w-6xl {
+        padding-left: 16px !important;
+        padding-right: 16px !important;
+    }
+    /* Hero meta badges: scroll horizontally */
+    .mtp-trip-detail-wrap .flex.items-center.gap-3.flex-wrap {
+        flex-wrap: nowrap !important;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px;
+    }
+    /* Stack sidebar below content */
+    .mtp-trip-detail-wrap .grid.grid-cols-1.lg\:grid-cols-3 {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    /* Group section cards: stack */
+    .mtp-trip-detail-wrap .grid.grid-cols-1.md\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+    /* CTA card: tighter padding */
+    .mtp-trip-detail-wrap .bg-primary-container.rounded-3xl {
+        padding: 24px !important;
+    }
+    /* Cost / Availability: side by side */
+    .mtp-trip-detail-wrap .lg\:sticky {
+        position: static !important;
+    }
+    .mtp-trip-detail-wrap .lg\:sticky .text-4xl {
+        font-size: 1.75rem !important;
+    }
+
+    /* Join Modal in trip detail: bottom sheet */
+    .mtp-trip-detail-wrap .fixed.inset-0 .bg-surface-container-lowest {
+        border-radius: 1rem 1rem 0 0 !important;
+        max-height: 92vh;
+        overflow-y: auto;
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        top: auto !important;
+        margin: 0 !important;
+        width: 100% !important;
+    }
+}
+
+/* ── Single Trip Detail: tablet ── */
+@media (min-width: 768px) and (max-width: 1023px) {
+    .mtp-trip-detail-wrap .grid.grid-cols-1.lg\:grid-cols-3 {
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .mtp-trip-detail-wrap .lg\:sticky {
+        position: static !important;
+    }
+    /* Sidebar cards: horizontal row on tablet */
+    .mtp-trip-detail-wrap .lg\:sticky.space-y-6 {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr 1fr !important;
+        gap: 16px !important;
+    }
+    .mtp-trip-detail-wrap .lg\:sticky.space-y-6 > * {
+        margin: 0 !important;
+    }
+}
+
+/* ── Auth (Login/Register): mobile ── */
+@media (max-width: 639px) {
+    .mtp-auth-wrap .min-h-\[80vh\] {
+        padding-top: 24px !important;
+        padding-bottom: 24px !important;
+    }
+    .mtp-auth-wrap .bg-surface-container-lowest {
+        padding: 20px !important;
+        border-radius: 16px !important;
+    }
+    .mtp-auth-wrap h1 {
+        font-size: 1.5rem !important;
+    }
+    /* Registration: hide left column on mobile (already hidden via lg:block) */
+    /* Form inputs: larger touch targets */
+    .mtp-auth-wrap input[type="text"],
+    .mtp-auth-wrap input[type="email"],
+    .mtp-auth-wrap input[type="password"],
+    .mtp-auth-wrap select {
+        padding: 14px 16px !important;
+        font-size: 16px !important;
+        border-radius: 12px !important;
+    }
+    .mtp-auth-wrap button[type="submit"] {
+        padding: 14px !important;
+        min-height: 48px;
+        font-size: 15px !important;
+    }
+    /* Role cards: single column on very small */
+    .mtp-auth-wrap .grid.grid-cols-1.sm\:grid-cols-2 {
+        grid-template-columns: 1fr !important;
+    }
+    /* Footer links: wrap */
+    .mtp-auth-wrap .flex.items-center.justify-center.gap-6 {
+        flex-wrap: wrap;
+        gap: 12px 16px !important;
+    }
+}
+
+/* ── Trip Join Form: mobile ── */
+@media (max-width: 639px) {
+    .mtp-join-wrap .max-w-lg {
+        margin: 0 !important;
+        padding: 0 8px;
+    }
+    .mtp-join-wrap .bg-surface-container-lowest {
+        border-radius: 16px !important;
+    }
+    .mtp-join-wrap .p-8 {
+        padding: 16px !important;
+    }
+    .mtp-join-wrap .h-56 {
+        height: 180px !important;
+    }
+    .mtp-join-wrap h2 {
+        font-size: 1.25rem !important;
+    }
+    .mtp-join-wrap .flex.items-center.justify-center.gap-4 {
+        flex-direction: column;
+        gap: 8px !important;
+    }
+    .mtp-join-wrap button[type="submit"] {
+        min-height: 48px;
+    }
+}
+
+/* ── Trips Grid: mobile ── */
+@media (max-width: 639px) {
+    .mtp-trips-grid-wrap .grid {
+        grid-template-columns: 1fr !important;
+        gap: 12px !important;
+    }
+    .mtp-trips-grid-wrap article {
+        border-radius: 12px !important;
+    }
+    .mtp-trips-grid-wrap article .h-44 {
+        height: 160px !important;
+    }
+    .mtp-trips-grid-wrap article .px-4 {
+        padding: 12px !important;
+    }
+}
+
+/* ── Trips Grid: tablet ── */
+@media (min-width: 640px) and (max-width: 1023px) {
+    .mtp-trips-grid-wrap .grid {
+        grid-template-columns: repeat(2, 1fr) !important;
+    }
+}
+
+/* ── Mobile bottom nav: safe area inset for notched phones ── */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+    .md\:hidden.fixed.bottom-0 {
+        padding-bottom: calc(12px + env(safe-area-inset-bottom)) !important;
+    }
+    @media (max-width: 767px) {
+        .mtp-main-content {
+            padding-bottom: calc(100px + env(safe-area-inset-bottom)) !important;
+        }
+    }
+}
+
+/* ── Global: image overflow prevention ── */
+.mtp-dashboard-wrap img,
+.mtp-trip-detail-wrap img,
+.mtp-trips-grid-wrap img,
+.mtp-join-wrap img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ── Global: long text overflow ── */
+.mtp-dashboard-wrap,
+.mtp-trip-detail-wrap,
+.mtp-auth-wrap {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Sacred Canvas Color Utilities (for when Tailwind config doesn't load) */
+.text-primary { color: #001c40 !important; }
+.text-secondary { color: #c20726 !important; }
+.text-tertiary { color: #FACC15 !important; }
+.bg-primary-container { background-color: #001c40 !important; }
+.text-on-surface { color: #191c1d !important; }
+.text-on-surface-variant { color: #44474e !important; }
+.bg-surface { background-color: #f8f9fa !important; }
+.bg-surface-container-low { background-color: #f3f4f5 !important; }
+.bg-surface-container-lowest { background-color: #ffffff !important; }
+.bg-surface-container-high { background-color: #e7e8e9 !important; }

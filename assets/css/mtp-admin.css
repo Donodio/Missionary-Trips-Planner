@@ -1,0 +1,30 @@
+/**
+ * Missionary Trips Planner — Admin Styles
+ */
+.mtp-admin-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin: 20px 0;
+}
+
+.mtp-admin-card {
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #e0e0e0;
+}
+
+.mtp-admin-card h3 {
+    margin: 0 0 4px;
+    color: #666;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+.mtp-admin-card p {
+    margin: 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #001c40;
+}

@@ -1,0 +1,134 @@
+/**
+ * Mission Trips Listing — Elementor Widget Styles
+ * Matches Stitch Homepage card design (Sacred Canvas)
+ *
+ * All border-radius values default to 0 — users control
+ * them via the Elementor Style tab.
+ */
+
+/* ── Grid ── */
+.mtp-ew-grid {
+    display: grid;
+    gap: 40px;
+}
+
+@media (max-width: 767px) {
+    .mtp-ew-grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* ── Card ── */
+.mtp-ew-card {
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.35s cubic-bezier(.2,.8,.3,1), box-shadow 0.35s ease;
+}
+.mtp-ew-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px -8px rgba(0, 28, 64, 0.10);
+}
+
+/* ── Image ── */
+.mtp-ew-card-img {
+    position: relative;
+    width: 100%;
+    height: 256px;
+    overflow: hidden;
+}
+.mtp-ew-card-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.5s cubic-bezier(.2,.8,.3,1);
+}
+.mtp-ew-card:hover .mtp-ew-card-img img {
+    transform: scale(1.10);
+}
+
+/* ── Card Body ── */
+.mtp-ew-card-body {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    padding: 20px 24px 24px;
+}
+
+/* ── Location ── */
+.mtp-ew-card-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 12px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    font-family: 'Inter', sans-serif;
+}
+.mtp-ew-card-location .mtp-ew-loc-icon {
+    font-size: 14px;
+}
+
+/* ── Title ── */
+.mtp-ew-card-title {
+    margin: 0 0 8px 0;
+    font-family: 'Manrope', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* ── Meta Row (Location · Date · Price — single line) ── */
+.mtp-ew-card-meta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-bottom: 12px;
+}
+.mtp-ew-card-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+    font-family: 'Inter', sans-serif;
+    color: #888;
+}
+.mtp-ew-card-meta .mtp-ew-meta-icon {
+    font-size: 15px;
+}
+.mtp-ew-card-price {
+    font-weight: 700;
+    color: #555;
+}
+.mtp-ew-meta-dot {
+    font-size: 13px;
+    color: #bbb;
+}
+
+
+/* ── Excerpt ── */
+.mtp-ew-card-excerpt {
+    font-size: 14px;
+    line-height: 1.6;
+    margin-bottom: 14px;
+    font-family: 'Inter', sans-serif;
+    color: #666;
+}
+
+/* ── Button ── */
+.mtp-ew-card-btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+    text-decoration: none;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    cursor: pointer;
+    box-sizing: border-box;
+    margin-top: auto;
+}
